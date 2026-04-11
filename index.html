@@ -273,6 +273,9 @@
             <li onclick="navigateTo('home')"><span class="material-icons">home</span> Home</li>
             <li onclick="navigateTo('produk')"><span class="material-icons">shopping_bag</span> Produk</li>
             <li onclick="navigateTo('about')"><span class="material-icons">info</span> Tentang</li>
+            <li onclick="navigateTo('admin')">
+    <span class="material-icons">admin_panel_settings</span> Admin
+</li>
         </ul>
     </div>
 
@@ -322,7 +325,34 @@
             </ol>
             <p><strong>WEBSITE INI MASIH DALAM PERKEMBANGAN!</strong>
         </div>
+        </div>
+
+<!-- 🔥 ADMIN TARUH DI SINI -->
+<div id="admin" class="page">
+    <h2 style="margin-bottom: 20px;">Admin Panel</h2>
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+        <input id="email" placeholder="Email" style="width:100%; margin-bottom:10px;">
+        <input id="password" type="password" placeholder="Password" style="width:100%; margin-bottom:10px;">
+        <button onclick="loginAdmin()" class="btn-detail">Login</button>
     </div>
+
+    <!-- PANEL -->
+    <div id="adminPanel" style="display:none;">
+        <h3>Tambah Produk</h3>
+
+        <input id="idProduk" placeholder="ID Produk" style="width:100%; margin-bottom:10px;">
+        <input id="namaProduk" placeholder="Nama Produk" style="width:100%; margin-bottom:10px;">
+        <input id="hargaProduk" placeholder="Harga" style="width:100%; margin-bottom:10px;">
+        <input id="gambarProduk" placeholder="Link Gambar" style="width:100%; margin-bottom:10px;">
+        <input id="linkProduk" placeholder="Link Shopee" style="width:100%; margin-bottom:10px;">
+        
+        <button onclick="tambahProduk()" class="btn-detail">Tambah Produk</button>
+        <h3>List Produk</h3>
+<div id="adminListProduk"></div>
+    </div>
+</div>
 
     <div class="modal" id="productModal">
         <div class="modal-content">
@@ -343,206 +373,228 @@
         </div>
     </div>
 
-    <script>
-        /**
-         * DATA PRODUK
-         * Tambahkan data produk di sini
-         */
-        const products = [
-            {
-                id: "1001",
-                name: "Freaky Tshirt Longsleeve",
-                price: "Rp 84.000",
-                images: [
-                    "https://imgur.com/iESvDmc.png"
-                ],
-                link: "https://s.shopee.co.id/4qBb8OF0DT"
-            },
-            {
-                id: "1002",
-                name: "Longsleeve Serger Stitch Overall Decking",
-                price: "Rp 143.000",
-                images: [
-                    "https://imgur.com/j6ZA7Bf.png"
-                ],
-                link: "https://s.shopee.co.id/6VJp75qSV3"
-            },
-            {
-                id: "1003",
-                name: "Savage Black Longsleeve Oversize",
-                price: "Rp 121.000",
-                images: [
-                    "https://imgur.com/sFjf3d8.png"
-                ],
-                link: "https://s.shopee.co.id/6L0OwR9DZm"
-            },
-            {
-                id: "1004",
-                name: "Deathles Kaos Lengan Panjang",
-                price: "Rp 69.000",
-                images: [
-                    "https://imgur.com/LP1SXQE.png"
-                ],
-                link: "https://s.shopee.co.id/LjBlvGQTY"
-            },
-            {
-                id: "1005",
-                name: "Kemaja Boxy Dragon",
-                price: "Rp 99.000",
-                images: [
-                    "https://imgur.com/YqrzzTC.png"
-                ],
-                link: "https://s.shopee.co.id/5VRJ37vjBd"
-            },
-            {
-                id: "1006",
-                name: "Kemaja Boxy White Stripe V8",
-                price: "Rp 119.000",
-                images: [
-                    "https://imgur.com/Csxhy6W.png"
-                ],
-                link: "https://s.shopee.co.id/1Lbk5g7iIn"
-            },
-            {
-                id: "1007",
-                name: "Kemaja Boxy Oversize",
-                price: "Rp 99.000",
-                images: [
-                    "https://imgur.com/2kokvuc.png"
-                ],
-                link: "https://s.shopee.co.id/4LFLfKmbjm"
-            },
-            {
-                id: "1008",
-                name: "Kemaja Boxy Y2k",
-                price: "Rp 126.000",
-                images: [
-                    "https://imgur.com/1cyrYmR.png"
-                ],
-                link: "https://s.shopee.co.id/5q49SAKsAA"
-            },
-            {
-                id: "1009",
-                name: "Kemaja Boxy Stripe Brainsland",
-                price: "Rp 109.000",
-                images: [
-                    "https://imgur.com/uQUcZzd.png"
-                ],
-                link: "https://s.shopee.co.id/7ppDpvt6B7"
-            },
-            {
-                id: "1010",
-                name: "Kemaja Boxy Heavy Black Stripe",
-                price: "Rp 125.000",
-                images: [
-                    "https://imgur.com/90lIpXx.png"
-                ],
-                link: "https://s.shopee.co.id/5VRJ3lckeK"
-            }
-        ];
+<script type="module">
 
-        let currentImgIndex = 0;
-        let activeImages = [];
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-        // --- NAVIGATION SPA ---
-        function navigateTo(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            toggleSidebar(false);
-            window.scrollTo(0,0);
+import { 
+  getFirestore, 
+  collection, 
+  getDocs,
+  addDoc,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 🔥 CONFIG FIREBASE
+const firebaseConfig = {
+  apiKey: "AIzaSyD6cbHoVcB46QM8G39uVpCSesyWUIpP75Y",
+  authDomain: "oxpays-8e383.firebaseapp.com",
+  projectId: "oxpays-8e383",
+  storageBucket: "oxpays-8e383.firebasestorage.app",
+  messagingSenderId: "26267041423",
+  appId: "1:26267041423:web:e45a99969fe761498e3afa"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// 🔥 DATA GLOBAL
+let products = [];
+let currentImgIndex = 0;
+let activeImages = [];
+
+// --- NAVIGATION ---
+window.navigateTo = function(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    toggleSidebar(false);
+    window.scrollTo(0,0);
+}
+
+window.toggleSidebar = function(force) {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const isActive = force !== undefined ? force : !sidebar.classList.contains('active');
+    
+    sidebar.classList.toggle('active', isActive);
+    overlay.style.display = isActive ? 'block' : 'none';
+}
+
+// --- SEARCH ---
+window.handleSearch = function() {
+    const query = document.getElementById('searchInput').value.trim();
+    const resultDiv = document.getElementById('searchResult');
+    const loading = document.getElementById('searchLoading');
+    const notFound = document.getElementById('notFound');
+
+    if (query === "") {
+        resultDiv.innerHTML = "";
+        notFound.style.display = "none";
+        return;
+    }
+
+    loading.style.display = "block";
+    notFound.style.display = "none";
+    resultDiv.innerHTML = "";
+
+    setTimeout(() => {
+        loading.style.display = "none";
+        const product = products.find(p => p.id === query);
+        
+        if (product) {
+            resultDiv.innerHTML = `
+                <button class="btn-detail" onclick="showProduct('${product.id}')">
+                    ${product.name}
+                </button>
+            `;
+        } else {
+            notFound.style.display = "block";
         }
+    }, 300);
+}
 
-        function toggleSidebar(force) {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            const isActive = force !== undefined ? force : !sidebar.classList.contains('active');
-            
-            sidebar.classList.toggle('active', isActive);
-            overlay.style.display = isActive ? 'block' : 'none';
-        }
+// --- RENDER ---
+function renderCatalog() {
+    const grid = document.getElementById('productGrid');
+    grid.innerHTML = products.map(p => `
+        <div class="product-card">
+            <img src="${p.images[0]}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p style="color:red">${p.price}</p>
+            <button class="btn-detail" onclick="showProduct('${p.id}')">Detail</button>
+        </div>
+    `).join('');
+}
 
-        // --- SEARCH SYSTEM ---
-        function handleSearch() {
-            const query = document.getElementById('searchInput').value.trim().toUpperCase();
-            const resultDiv = document.getElementById('searchResult');
-            const loading = document.getElementById('searchLoading');
-            const notFound = document.getElementById('notFound');
+// --- MODAL ---
+window.showProduct = function(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
 
-            if (query === "") {
-                resultDiv.innerHTML = "";
-                notFound.style.display = "none";
-                return;
-            }
+    activeImages = product.images;
+    currentImgIndex = 0;
 
-            loading.style.display = "block";
-            notFound.style.display = "none";
-            resultDiv.innerHTML = "";
+    document.getElementById('modalTitle').innerText = product.name;
+    document.getElementById('modalPrice').innerText = product.price;
+    document.getElementById('modalLink').href = product.link;
+    document.getElementById('sliderImg').src = activeImages[0];
 
-            // Simulasi delay loading agar terasa seperti aplikasi
-            setTimeout(() => {
-                loading.style.display = "none";
-                const product = products.find(p => p.id === query);
-                
-                if (product) {
-                    resultDiv.innerHTML = `
-                        <button class="btn-detail" style="animation: fadeIn 0.3s ease" onclick="showProduct('${product.id}')">
-                            Ditemukan: ${product.name} (Lihat Detail)
-                        </button>
-                    `;
-                } else {
-                    notFound.style.display = "block";
-                }
-            }, 400);
-        }
+    document.getElementById('productModal').classList.add('active');
+}
 
-        // --- RENDER CATALOG ---
-        function renderCatalog() {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = products.map(p => `
-                <div class="product-card">
-                    <img src="${p.images[0]}" alt="${p.name}">
-                    <h3>${p.name}</h3>
-                    <p style="color: #ee4d2d; font-weight: 700; margin-bottom: 10px;">${p.price}</p>
-                    <button class="btn-detail" onclick="showProduct('${p.id}')">Detail</button>
-                </div>
-            `).join('');
-        }
+window.closeModal = function() {
+    document.getElementById('productModal').classList.remove('active');
+}
 
-        // --- MODAL & SLIDER ---
-        function showProduct(id) {
-            const product = products.find(p => p.id === id);
-            if (!product) return;
+window.changeSlide = function(dir) {
+    currentImgIndex += dir;
+    if (currentImgIndex < 0) currentImgIndex = activeImages.length - 1;
+    if (currentImgIndex >= activeImages.length) currentImgIndex = 0;
 
-            activeImages = product.images;
-            currentImgIndex = 0;
+    document.getElementById('sliderImg').src = activeImages[currentImgIndex];
+}
 
-            document.getElementById('modalTitle').innerText = product.name;
-            document.getElementById('modalPrice').innerText = product.price;
-            document.getElementById('modalLink').href = product.link;
-            document.getElementById('sliderImg').src = activeImages[0];
+// --- LOAD FIREBASE ---
+async function loadProducts() {
+    const querySnapshot = await getDocs(collection(db, "produk"));
+    products = [];
 
-            document.getElementById('productModal').classList.add('active');
-        }
+    querySnapshot.forEach((docItem) => {
+        products.push({
+            docId: docItem.id,
+            ...docItem.data()
+        });
+    });
 
-        function closeModal() {
-            document.getElementById('productModal').classList.remove('active');
-        }
+    renderCatalog();
+    renderAdminList(); // 🔥 PENTING
+}
 
-        function changeSlide(dir) {
-            currentImgIndex += dir;
-            if (currentImgIndex < 0) currentImgIndex = activeImages.length - 1;
-            if (currentImgIndex >= activeImages.length) currentImgIndex = 0;
-            
-            const img = document.getElementById('sliderImg');
-            img.style.opacity = "0.5";
-            setTimeout(() => {
-                img.src = activeImages[currentImgIndex];
-                img.style.opacity = "1";
-            }, 100);
-        }
+// INIT
+loadProducts();
 
-        // Initialize
-        window.onload = renderCatalog;
-    </script>
+window.loginAdmin = function() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const adminEmail = "admin@gmail.com";
+    const adminPassword = "123456";
+
+    if (email === adminEmail && password === adminPassword) {
+        document.getElementById('loginBox').style.display = "none";
+        document.getElementById('adminPanel').style.display = "block";
+    } else {
+        alert("Login salah!");
+    }
+}
+
+window.tambahProduk = async function () {
+    const id = document.getElementById('idProduk').value;
+    const name = document.getElementById('namaProduk').value;
+    const price = document.getElementById('hargaProduk').value;
+    const image = document.getElementById('gambarProduk').value;
+    const link = document.getElementById('linkProduk').value;
+
+    if (!id || !name || !price || !image || !link) {
+        alert("Isi semua data!");
+        return;
+    }
+
+    try {
+        await addDoc(collection(db, "produk"), {
+            id: id,
+            name: name,
+            price: price,
+            images: [image],
+            link: link
+        });
+
+        alert("Produk berhasil ditambahkan!");
+
+        loadProducts();
+
+        // reset input
+        document.getElementById('idProduk').value = "";
+        document.getElementById('namaProduk').value = "";
+        document.getElementById('hargaProduk').value = "";
+        document.getElementById('gambarProduk').value = "";
+        document.getElementById('linkProduk').value = "";
+
+    } catch (err) {
+        console.log(err);
+        alert("Gagal tambah produk!");
+    }
+}
+
+function renderAdminList() {
+    const box = document.getElementById("adminListProduk");
+
+    if (!box) return;
+
+    box.innerHTML = products.map(p => `
+        <div style="background:white;padding:10px;margin-bottom:10px;border-radius:10px;">
+            <b>${p.name}</b><br>
+            ${p.price}<br><br>
+
+            <button onclick="hapusProduk('${p.docId}')" 
+                style="background:red;color:white;padding:5px 10px;border:none;border-radius:5px;">
+                Hapus
+            </button>
+        </div>
+    `).join("");
+}
+
+window.hapusProduk = async function(id) {
+    if (!confirm("Yakin mau hapus produk?")) return;
+
+    await deleteDoc(doc(db, "produk", id));
+
+    alert("Produk dihapus!");
+
+    loadProducts();
+}
+</script>
 </body>
 </html>
+
