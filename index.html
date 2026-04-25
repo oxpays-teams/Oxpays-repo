@@ -2,393 +2,455 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oxpays - </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>OxpaysTheFav</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
 
     <style>
+        /* =========================================================
+           1. CORE VARIABLES (iOS 18 Theme)
+           ========================================================= */
         :root {
-            --primary-blue: #007AFF; /* iOS Blue */
-            --bg-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
-            --glass: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.4);
-            --text-dark: #1d1d1f;
-            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --bg-base: #F5F5F7;
+            --text-main: #1D1D1F;
+            --text-muted: #86868B;
+            --ios-blue: #007AFF;
+            --ios-blue-hover: #005BB5;
+            --ios-red: #FF3B30;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --card-bg: #FFFFFF;
+            --shadow-soft: 0 8px 30px rgba(0,0,0,0.04);
+            --shadow-float: 0 20px 40px rgba(0,0,0,0.08);
+            --shadow-modal: 0 -10px 40px rgba(0,0,0,0.15);
+            --radius-xl: 32px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 10px;
+            --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --nav-height: 70px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            -webkit-tap-highlight-color: transparent;
+        .dark-mode {
+            --bg-base: #000000;
+            --text-main: #F5F5F7;
+            --text-muted: #A1A1A6;
+            --ios-blue: #0A84FF;
+            --ios-blue-hover: #409CFF;
+            --glass-bg: rgba(28, 28, 30, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-bg: #1C1C1E;
+            --shadow-soft: 0 8px 30px rgba(0,0,0,0.4);
+            --shadow-float: 0 20px 40px rgba(0,0,0,0.6);
+            --shadow-modal: 0 -10px 40px rgba(0,0,0,0.5);
         }
 
-        body {
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-dark);
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+        /* =========================================================
+           2. RESET & BASE
+           ========================================================= */
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg-base); color: var(--text-main); line-height: 1.5; transition: background 0.4s ease; overflow-x: hidden; width: 100%; }
+        a { text-decoration: none; color: inherit; }
+        button, input, textarea { border: none; outline: none; background: none; font-family: inherit; }
+        button { cursor: pointer; transition: var(--transition-smooth); }
+        button:active { transform: scale(0.96); }
 
-        /* --- NAVBAR --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 70px;
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 25px;
-            z-index: 100;
-            border-bottom: 1px solid var(--glass-border);
-        }
+        /* Utilities */
+        .glass { background: var(--glass-bg); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid var(--glass-border); }
+        .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--primary-blue);
-            letter-spacing: -0.5px;
-        }
+        /* Shimmer Loading */
+        .shimmer { background: #E5E5EA; background-image: linear-gradient(to right, #E5E5EA 0%, #F2F2F7 20%, #E5E5EA 40%, #E5E5EA 100%); background-repeat: no-repeat; background-size: 800px 100%; animation: shimmer 1.5s infinite linear forwards; }
+        .dark-mode .shimmer { background: #2C2C2E; background-image: linear-gradient(to right, #2C2C2E 0%, #3A3A3C 20%, #2C2C2E 40%, #2C2C2E 100%); }
+        @keyframes shimmer { 0% { background-position: -468px 0; } 100% { background-position: 468px 0; } }
 
-        .menu-btn {
-            cursor: pointer;
-            color: var(--text-dark);
-        }
+        /* Page Transitions */
+        .page-section { display: none; opacity: 0; transform: translateY(15px); transition: var(--transition-smooth); min-height: 100vh; padding: calc(var(--nav-height) + 30px) 5% 80px; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .page-section.active { display: block; opacity: 1; transform: translateY(0); animation: smoothFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes smoothFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* --- SIDEBAR --- */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            right: -100%;
-            width: 280px;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(25px);
-            z-index: 200;
-            padding: 80px 30px;
-            transition: var(--transition);
-            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
-        }
+        /* =========================================================
+           3. NAVBAR & SIDEBAR
+           ========================================================= */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height); z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; border-bottom: 1px solid var(--glass-border); transition: var(--transition-smooth); }
+        .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; cursor: pointer; user-select: none; }
+        .logo span { color: var(--ios-blue); }
+        
+        .nav-menu { display: flex; gap: 30px; align-items: center; }
+        .nav-link { font-size: 15px; font-weight: 500; color: var(--text-muted); cursor: pointer; transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: var(--text-main); }
+        #nav-admin { display: none; }
 
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .icon-btn { width: 40px; height: 40px; border-radius: 50%; color: var(--text-main); background: rgba(134,134,139,0.1); display: flex; align-items: center; justify-content: center; }
+        .hamburger { display: none; }
+
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1001; opacity: 0; pointer-events: none; transition: var(--transition-smooth); backdrop-filter: blur(4px); }
+        .sidebar { position: fixed; top: 0; right: -320px; width: 280px; height: 100vh; z-index: 1002; padding: 80px 30px; transition: var(--transition-spring); }
         .sidebar.active { right: 0; }
+        .sidebar-overlay.active { opacity: 1; pointer-events: auto; }
+        .sidebar-links { display: flex; flex-direction: column; gap: 25px; font-size: 18px; font-weight: 600; }
 
-        .sidebar ul { list-style: none; }
-        .sidebar ul li {
-            margin-bottom: 25px;
-            font-size: 20px;
-            font-weight: 500;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            transition: 0.2s;
-        }
+        /* =========================================================
+           4. HOME HERO
+           ========================================================= */
+        .hero { text-align: center; padding: 6vh 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+        .hero h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; }
+        .hero p { font-size: clamp(16px, 2vw, 20px); color: var(--text-muted); max-width: 500px; font-weight: 400; }
+        .btn-primary { background: var(--ios-blue); color: #fff; padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 16px; box-shadow: 0 8px 20px rgba(0,122,255,0.25); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-primary:hover { background: var(--ios-blue-hover); transform: scale(1.02); box-shadow: 0 12px 25px rgba(0,122,255,0.35); }
 
-        .sidebar ul li:hover { color: var(--primary-blue); }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.2);
-            backdrop-filter: blur(4px);
-            display: none;
-            z-index: 150;
-        }
-
-        /* --- SEARCH BAR (Sticky Friendly) --- */
-        .search-container {
-            padding: 100px 20px 20px;
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .search-wrapper {
-            background: var(--glass);
-            padding: 8px 15px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        .search-wrapper input {
-            border: none;
-            background: transparent;
-            flex: 1;
-            padding: 10px;
-            font-size: 16px;
-            outline: none;
-        }
-
-        /* --- PAGES (SPA SYSTEM) --- */
-        .page {
-            display: none;
-            padding: 20px;
-            max-width: 1000px;
-            margin: 0 auto;
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        .page.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- PRODUCT GRID --- */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .product-card {
-            background: var(--glass);
-            border-radius: 20px;
-            padding: 12px;
-            border: 1px solid var(--glass-border);
-            text-align: center;
-            transition: var(--transition);
-        }
-
-        .product-card:hover { transform: translateY(-5px); }
-
-        .product-card img {
-            width: 100%;
-            aspect-ratio: 1/1;
-            object-fit: cover;
-            border-radius: 15px;
-            margin-bottom: 10px;
-        }
-
-        .product-card h3 { font-size: 14px; margin-bottom: 8px; height: 34px; overflow: hidden; }
-
-        .btn-detail {
-            background: var(--primary-blue);
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 10px;
-            width: 100%;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        /* --- MODAL DETAIL --- */
-        .modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: white;
-            width: 100%;
-            max-width: 400px;
-            border-radius: 30px;
-            overflow: hidden;
-            position: relative;
-            transform: scale(0.9);
-            transition: var(--transition);
-        }
-
-        .modal.active { display: flex; }
-        .modal.active .modal-content { transform: scale(1); }
-
-        .close-modal {
-            position: absolute;
-            top: 15px; right: 15px;
-            background: rgba(0,0,0,0.1);
-            border-radius: 50%; padding: 5px;
-            cursor: pointer; z-index: 10;
-        }
-
-        /* --- SLIDER --- */
-        .slider {
-            position: relative;
-            height: 300px;
-            background: #f0f0f0;
-        }
-
-        .slider img { width: 100%; height: 100%; object-fit: cover; }
+        /* =========================================================
+           5. PRODUCT GRID & CARDS (CONSISTENT HEIGHT FIX)
+           ========================================================= */
+        .section-title { font-size: 26px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.5px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; width: 100%; }
         
-        .slider-nav {
-            position: absolute;
-            top: 50%; width: 100%;
-            display: flex; justify-content: space-between;
-            padding: 0 10px; transform: translateY(-50%);
-        }
-
-        .slider-btn {
-            background: rgba(255,255,255,0.7);
-            border: none; border-radius: 50%;
-            width: 35px; height: 35px; cursor: pointer;
-        }
-
-        .modal-body { padding: 25px; }
-        .modal-price { color: #ee4d2d; font-size: 20px; font-weight: 700; margin: 10px 0; }
-        .btn-buy {
-            display: block; text-align: center;
-            background: #ee4d2d; color: white;
-            text-decoration: none; padding: 15px;
-            border-radius: 15px; font-weight: 700; margin-top: 15px;
-        }
-
-        /* --- MISC --- */
-        .loading { display: none; margin: 10px; color: var(--primary-blue); font-size: 14px; }
-        .not-found { color: #ff3b30; margin-top: 10px; display: none; }
+        .product-card { background: var(--card-bg); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: var(--transition-smooth); box-shadow: var(--shadow-soft); position: relative; display: flex; flex-direction: column; height: 100%; border: 1px solid var(--glass-border); }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-float); }
         
-        /* Mobile adjustment */
-        @media (max-width: 480px) {
-            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        /* Image Box - Fixed Ratio */
+        .card-img-box { width: 100%; aspect-ratio: 1 / 1; background: var(--bg-base); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .product-card:hover .card-img { transform: scale(1.05); }
+        
+        .card-badge { position: absolute; top: 12px; right: 12px; background: var(--glass-bg); backdrop-filter: blur(15px); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; z-index: 2; box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .card-info { padding: 18px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        .card-id { font-size: 11px; color: var(--text-muted); font-family: monospace; letter-spacing: 1px; font-weight: 600; }
+        .card-name { font-size: 16px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+        .card-price { font-size: 18px; font-weight: 700; color: var(--ios-blue); margin-top: auto; padding-top: 10px; }
+
+        /* =========================================================
+           6. SEARCH SYSTEM (Z-INDEX FIX)
+           ========================================================= */
+        .search-wrapper { position: relative; max-width: 600px; margin: 0 auto 40px; z-index: 900; }
+        .search-input { width: 100%; padding: 16px 24px 16px 50px; font-size: 16px; border-radius: var(--radius-lg); color: var(--text-main); font-weight: 500; box-shadow: var(--shadow-soft); transition: var(--transition-smooth); }
+        .search-input:focus { box-shadow: var(--shadow-float); }
+        .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-spinner { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border: 2px solid var(--text-muted); border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; display: none; }
+        @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+        .search-dropdown { position: absolute; top: calc(100% + 12px); left: 0; right: 0; border-radius: var(--radius-lg); padding: 10px; display: none; flex-direction: column; gap: 6px; max-height: 350px; overflow-y: auto; box-shadow: var(--shadow-float); z-index: 950; }
+        .search-result-item { display: flex; gap: 15px; align-items: center; padding: 10px; border-radius: var(--radius-md); cursor: pointer; transition: background 0.2s; }
+        .search-result-item:hover { background: rgba(134,134,139,0.1); }
+        .search-result-img { width: 50px; height: 50px; border-radius: var(--radius-sm); object-fit: cover; background: var(--bg-base); }
+        .search-result-info { flex: 1; }
+
+        /* =========================================================
+           7. PRODUCT MODAL (IMAGE CENTERED & SAFE SPACING FIX)
+           ========================================================= */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); z-index: 2000; opacity: 0; pointer-events: none; transition: var(--transition-smooth); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-box { width: 100%; max-width: 900px; max-height: 85vh; border-radius: var(--radius-xl); display: flex; flex-direction: row; overflow: hidden; transform: translateY(30px) scale(0.98); transition: var(--transition-spring); box-shadow: var(--shadow-float); position: relative; background: var(--card-bg); }
+        .modal-overlay.active .modal-box { transform: translateY(0) scale(1); }
+        .btn-close { position: absolute; top: 15px; right: 15px; z-index: 10; width: 36px; height: 36px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; color: var(--text-main); font-weight: bold; border: 1px solid var(--glass-border); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        /* Slider Section - Object Fit Contain fix */
+        .modal-slider { flex: 1.2; position: relative; background: var(--bg-base); display: flex; align-items: center; overflow: hidden; }
+        .slider-track { display: flex; transition: transform 0.4s ease-out; height: 100%; width: 100%; touch-action: pan-y; }
+        .slider-slide { min-width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .slider-img { width: 100%; height: 100%; object-fit: contain; object-position: center; border-radius: var(--radius-sm); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05)); }
+        
+        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--glass-bg); backdrop-filter: blur(10px); color: var(--text-main); display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border); cursor: pointer; z-index: 2; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .slider-btn:hover { background: var(--card-bg); transform: translateY(-50%) scale(1.1); }
+        .btn-prev { left: 15px; }
+        .btn-next { right: 15px; }
+        
+        .slider-dots { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; background: rgba(0,0,0,0.2); padding: 6px 12px; border-radius: 20px; backdrop-filter: blur(8px); }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); transition: 0.3s; }
+        .dot.active { background: #fff; width: 24px; border-radius: 10px; }
+
+        /* Detail Section */
+        .modal-details { flex: 1; padding: 40px; display: flex; flex-direction: column; overflow-y: auto; background: var(--card-bg); }
+        .md-cat { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+        .md-name { font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.5px; }
+        .md-id { display: inline-flex; align-items: center; gap: 6px; background: rgba(134,134,139,0.1); padding: 5px 12px; border-radius: 8px; font-family: monospace; font-size: 12px; margin-bottom: 20px; width: max-content; font-weight: 600; }
+        .md-price { font-size: 26px; font-weight: 700; color: var(--ios-blue); margin-bottom: 20px; }
+        .md-desc { font-size: 15px; color: var(--text-muted); line-height: 1.6; white-space: pre-wrap; margin-bottom: 30px; flex: 1; }
+        .md-btn { width: 100%; padding: 16px; text-align: center; font-size: 16px; border-radius: var(--radius-lg); margin-top: auto; }
+
+        /* =========================================================
+           8. ADMIN PANEL & LOGIN (RESPONSIVE & OVERFLOW FIX)
+           ========================================================= */
+        .admin-login-box { max-width: 380px; margin: 40px auto; text-align: center; padding: 40px 30px; border-radius: var(--radius-xl); box-shadow: var(--shadow-float); }
+        .input-code { width: 100%; padding: 16px; border-radius: var(--radius-md); text-align: center; font-size: 22px; letter-spacing: 6px; font-weight: 700; margin: 24px 0; border: 2px solid transparent; transition: 0.3s; background: rgba(134,134,139,0.1); color: var(--text-main); }
+        .input-code:focus { border-color: var(--ios-blue); background: var(--card-bg); }
+
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; width: 100%; }
+        .form-box, .table-box { border-radius: var(--radius-xl); padding: 30px; width: 100%; box-sizing: border-box; overflow: hidden; box-shadow: var(--shadow-soft); }
+        
+        .form-group { margin-bottom: 18px; width: 100%; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-control { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(134,134,139,0.08); color: var(--text-main); font-size: 15px; border: 1px solid transparent; transition: var(--transition-smooth); box-sizing: border-box; }
+        .form-control:focus { border-color: var(--ios-blue); background: var(--card-bg); box-shadow: 0 0 0 4px rgba(0,122,255,0.1); }
+        textarea.form-control { resize: vertical; min-height: 100px; }
+        
+        /* Flex group for ID and Category */
+        .flex-row-group { display: flex; gap: 15px; width: 100%; }
+        
+        /* Image Preview Box Fix (Object Fit Contain) */
+        .image-link-help { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+        .img-preview-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .preview-item { position: relative; width: 65px; height: 65px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--glass-border); background: var(--bg-base); }
+        .preview-item img { width: 100%; height: 100%; object-fit: contain; }
+        .preview-item .del-btn { position: absolute; top: 2px; right: 2px; background: rgba(255,59,48,0.9); color: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
+
+        /* Table Box (Horizontal Scroll Fix) */
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-md); padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; } /* Ensures table doesn't squash completely */
+        th, td { padding: 16px 12px; text-align: left; border-bottom: 1px solid var(--glass-border); font-size: 14px; white-space: nowrap; }
+        th { font-weight: 600; color: var(--text-muted); text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        .td-img { width: 45px; height: 45px; border-radius: var(--radius-sm); object-fit: cover; background: var(--bg-base); }
+        .td-name { white-space: normal; min-width: 150px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .action-btn { padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 12px; margin-right: 5px; transition: 0.2s; }
+        .btn-edit { background: rgba(0,122,255,0.1); color: var(--ios-blue); }
+        .btn-edit:hover { background: var(--ios-blue); color: white; }
+        .btn-del { background: rgba(255,59,48,0.1); color: var(--ios-red); }
+        .btn-del:hover { background: var(--ios-red); color: white; }
+
+        /* =========================================================
+           9. UTILITIES & RESPONSIVE BREAKPOINTS
+           ========================================================= */
+        .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: var(--glass-bg); backdrop-filter: blur(20px); color: var(--text-main); padding: 14px 28px; border-radius: 30px; font-weight: 600; font-size: 14px; box-shadow: var(--shadow-float); border: 1px solid var(--glass-border); z-index: 9999; transition: var(--transition-spring); display: flex; align-items: center; gap: 10px; }
+        .toast.show { top: max(30px, env(safe-area-inset-top)); }
+
+        /* Tablet Adjustments */
+        @media (max-width: 992px) {
+            .admin-grid { grid-template-columns: 1fr; }
+            .form-box, .table-box { width: 100%; overflow: hidden; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .page-section { padding-top: calc(var(--nav-height) + 20px); padding-left: 4%; padding-right: 4%; }
+            .nav-menu { display: none; }
+            .hamburger { display: flex; }
+            .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+            .card-info { padding: 14px; }
+            .card-name { font-size: 14px; }
+            .card-price { font-size: 16px; }
+            
+            /* Admin Mobile Fix */
+            .flex-row-group { flex-direction: column; gap: 0; }
+            .form-box { padding: 20px 15px; }
+            .table-box { padding: 20px 15px; }
+            
+            /* Modal Mobile Fix (Bottom Sheet Style) */
+            .modal-overlay { align-items: flex-end; padding: 0; }
+            .modal-box { 
+                border-radius: var(--radius-xl) var(--radius-xl) 0 0; 
+                max-height: 90vh; 
+                height: auto; 
+                flex-direction: column; 
+                margin: 0; 
+                transform: translateY(100%); 
+                box-shadow: var(--shadow-modal);
+            }
+            .modal-slider { height: 300px; flex: none; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+            .modal-details { flex: none; padding: 25px 25px calc(25px + env(safe-area-inset-bottom, 20px)); overflow-y: auto; max-height: calc(90vh - 300px); }
+            .btn-close { top: 10px; right: 10px; background: rgba(0,0,0,0.5); border: none; color: white; }
+            .slider-btn { display: none !important; } /* Hide buttons on mobile, rely on swipe */
         }
     </style>
 </head>
 <body>
 
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <div class="sidebar" id="sidebar">
-        <ul>
-            <li onclick="navigateTo('home')"><span class="material-icons">home</span> Home</li>
-            <li onclick="navigateTo('produk')"><span class="material-icons">shopping_bag</span> Produk</li>
-            <li onclick="navigateTo('about')"><span class="material-icons">info</span> Tentang</li>
-            <li onclick="navigateTo('admin')">
-    <span class="material-icons">admin_panel_settings</span> Admin
-</li>
-        </ul>
-    </div>
-
-    <nav>
-        <div class="logo">Oxpays.id</div>
-        <div class="menu-btn" onclick="toggleSidebar()">
-            <span class="material-icons">menu</span>
+    <nav class="navbar glass">
+        <div class="logo" id="main-logo" onclick="handleLogoClick()">Oxpays<span>TheFav</span></div>
+        <div class="nav-menu">
+            <a class="nav-link active" onclick="navigate('home')">Home</a>
+            <a class="nav-link" onclick="navigate('products')">Produk</a>
+            <a class="nav-link" id="nav-admin" onclick="navigate('admin')">Admin</a>
+        </div>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle Dark Mode"><span class="material-symbols-rounded" id="theme-icon">dark_mode</span></button>
+            <button class="icon-btn hamburger" onclick="toggleSidebar()" aria-label="Menu"><span class="material-symbols-rounded">menu</span></button>
         </div>
     </nav>
 
-    <div class="search-container">
-        <div class="search-wrapper">
-            <span class="material-icons" style="color: #888;">search</span>
-            <input type="text" id="searchInput" placeholder="Masukkan No Produk!" oninput="handleSearch()">
-        </div>
-        <div id="searchLoading" class="loading">Mencari...</div>
-        <div id="notFound" class="not-found">Produk tidak ditemukan</div>
-        <div id="searchResult" style="margin-top: 15px;"></div>
-    </div>
-
-    <div id="home" class="page active">
-        <div style="text-align: center; padding: 40px 0;">
-            <h1 style="font-size: 32px; margin-bottom: 15px;">Selamat Datang di Web Oxpays</h1>
-            <p style="color: #666; line-height: 1.6;">Solusi cepat mencari produk Shopee pilihan. Gunakan No produk untuk melihat detail dan mendapatkan penawaran terbaik.</p>
-            <button class="btn-detail" style="width: auto; margin-top: 20px; padding: 12px 30px;" onclick="navigateTo('produk')">Mulai Belanja</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar glass">
+        <div class="sidebar-links">
+            <a class="nav-link active" onclick="navigate('home'); toggleSidebar()">Home</a>
+            <a class="nav-link" onclick="navigate('products'); toggleSidebar()">Produk</a>
+            <a class="nav-link" id="nav-admin-mobile" style="display:none;" onclick="navigate('admin'); toggleSidebar()">Admin Panel</a>
         </div>
     </div>
 
-    <div id="produk" class="page">
-        <h2 style="margin-bottom: 20px;">Katalog Produk</h2>
-        <div class="product-grid" id="productGrid">
+    <main id="app">
+
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h1>OXPAYSTHEFAV<br>WEBSITE</h1>
+                <p>Kumpulan baju keren yang bikin look lo makin stand out.</p>
+                <button class="btn-primary" onclick="navigate('products')">GASAKK CEKOUT <span class="material-symbols-rounded" style="font-size: 20px;">arrow_forward</span></button>
             </div>
-    </div>
+            <div style="margin-top: 50px;">
+                <h2 class="section-title">Produk Terbaru</h2>
+                <div class="product-grid" id="home-grid">
+                    </div>
+            </div>
+        </section>
 
-    <div id="about" class="page">
-        <h2 style="margin-bottom: 20px;">Tentang Oxpays</h2>
-        <div style="background: var(--glass); padding: 25px; border-radius: 20px; line-height: 1.8;">
-            <p><strong>Oxpays</strong> adalah platform katalog digital yang memudahkan Anda menemukan produk rekomendasi Shopee.</p>
-            <p><strong>INGAT HARGA BISA SAJA BERUBAH!!</strong>
-            <br>
-            <p><strong>Cara Penggunaan:</strong></p>
-            <ol style="margin-left: 20px;">
-                <li>Cari No produk di media sosial kami.</li>
-                <li>Masukkan no pada kolom pencarian di atas.</li>
-                <li>Klik "Detail" untuk melihat gambar dan harga.</li>
-                <li>Klik "Beli Sekarang" untuk diarahkan ke Shopee.</li>
-            </ol>
-            <p><strong>WEBSITE INI MASIH DALAM PERKEMBANGAN!</strong>
-        </div>
-        </div>
+        <section id="products" class="page-section">
+            <div class="search-wrapper">
+                <span class="material-symbols-rounded search-icon">search</span>
+                <input type="text" id="searchInput" class="search-input glass" placeholder="Cari ID produk atau nama...">
+                <div class="search-spinner" id="searchLoader"></div>
+                
+                <div class="search-dropdown glass" id="searchDropdown">
+                    </div>
+            </div>
 
-<!-- 🔥 ADMIN TARUH DI SINI -->
-<div id="admin" class="page">
-    <h2 style="margin-bottom: 20px;">Admin Panel</h2>
+            <div class="product-grid" id="products-grid">
+                </div>
+        </section>
 
-    <!-- LOGIN -->
-    <div id="loginBox">
-        <input id="email" placeholder="Email" style="width:100%; margin-bottom:10px;">
-        <input id="password" type="password" placeholder="Password" style="width:100%; margin-bottom:10px;">
-        <button onclick="loginAdmin()" class="btn-detail">Login</button>
-    </div>
+        <section id="admin-login" class="page-section">
+            <div class="admin-login-box glass">
+                <span class="material-symbols-rounded" style="font-size: 48px; color: var(--ios-blue);">lock_person</span>
+                <h2 style="margin: 12px 0;">Akses Terbatas</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">Masukkan Secret Code untuk melanjutkan.</p>
+                <input type="password" id="secretCode" class="input-code" placeholder="••••••••" maxlength="20">
+                <button class="btn-primary" style="width: 100%; border-radius: var(--radius-md);" id="btnLogin" onclick="verifyAdmin()">Verifikasi</button>
+                <p id="loginMsg" style="color: var(--ios-red); font-size: 13px; margin-top: 15px; font-weight: 500;"></p>
+            </div>
+        </section>
 
-    <!-- PANEL -->
-    <div id="adminPanel" style="display:none;">
-        <h3>Tambah Produk</h3>
+        <section id="admin-dashboard" class="page-section">
+            <div class="dashboard-header">
+                <div>
+                    <h2 style="font-size: 28px; letter-spacing: -0.5px;">Dashboard Admin</h2>
+                    <p style="color: var(--text-muted); font-size: 14px;">Kelola katalog produk dengan aman</p>
+                </div>
+                <button class="btn-primary" style="background: rgba(255,59,48,0.1); color: var(--ios-red); box-shadow: none;" onclick="logoutAdmin()">
+                    <span class="material-symbols-rounded" style="font-size: 18px;">logout</span> Logout
+                </button>
+            </div>
 
-        <input id="idProduk" placeholder="ID Produk" style="width:100%; margin-bottom:10px;">
-        <input id="namaProduk" placeholder="Nama Produk" style="width:100%; margin-bottom:10px;">
-        <input id="hargaProduk" placeholder="Harga" style="width:100%; margin-bottom:10px;">
-        <input id="gambarProduk" placeholder="Link Gambar" style="width:100%; margin-bottom:10px;">
-        <input id="linkProduk" placeholder="Link Shopee" style="width:100%; margin-bottom:10px;">
-        
-        <button onclick="tambahProduk()" class="btn-detail">Tambah Produk</button>
-        <h3>List Produk</h3>
-<div id="adminListProduk"></div>
-    </div>
-</div>
+            <div class="admin-grid">
+                <div class="form-box glass">
+                    <h3 id="formTitle" style="margin-bottom: 20px; font-size: 18px;">Tambah Produk Baru</h3>
+                    <form id="productForm" onsubmit="handleProductSave(event)">
+                        <input type="hidden" id="editDocId">
+                        
+                        <div class="flex-row-group">
+                            <div class="form-group" style="flex: 1;">
+                                <label>ID Produk</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="text" id="pId" class="form-control" readonly placeholder="Auto Generate">
+                                    <button type="button" class="btn-primary" style="padding: 0 14px; border-radius: var(--radius-md);" onclick="generateManualID()" title="Generate Ulang">
+                                        <span class="material-symbols-rounded">refresh</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group" style="flex: 1.5;">
+                                <label>Kategori</label>
+                                <input type="text" id="pCat" class="form-control" placeholder="Cth: Fashion" required>
+                            </div>
+                        </div>
 
-    <div class="modal" id="productModal">
-        <div class="modal-content">
-            <span class="material-icons close-modal" onclick="closeModal()">close</span>
-            <div class="slider">
-                <img id="sliderImg" src="" alt="Produk">
-                <div class="slider-nav">
-                    <button class="slider-btn" onclick="changeSlide(-1)">&#10094;</button>
-                    <button class="slider-btn" onclick="changeSlide(1)">&#10095;</button>
+                        <div class="form-group">
+                            <label>Nama Produk</label>
+                            <input type="text" id="pName" class="form-control" placeholder="Nama lengkap produk" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Harga</label>
+                            <input type="text" id="pPrice" class="form-control" placeholder="Rp120.000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Link Gambar (Enter untuk tambah)</label>
+                            <textarea id="pImagesInput" class="form-control" placeholder="https://domain.com/gambar1.jpg&#10;https://domain.com/gambar2.jpg" oninput="previewImageLinks()"></textarea>
+                            <div class="image-link-help">Maks 5 gambar. Akan di-crop proporsional secara otomatis.</div>
+                            <div class="img-preview-container" id="imgPreviewBox"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Deskripsi Produk</label>
+                            <textarea id="pDesc" class="form-control" placeholder="Detail produk..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Link Pembelian</label>
+                            <input type="url" id="pLink" class="form-control" placeholder="https://shopee.co.id/..." required>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px; border-radius: var(--radius-md);" id="btnSave">Simpan Produk</button>
+                        <button type="button" class="form-control" style="width: 100%; margin-top: 10px; display: none; background: rgba(134,134,139,0.15); font-weight: 600;" id="btnCancelEdit" onclick="resetForm()">Batal Edit</button>
+                    </form>
+                </div>
+
+                <div class="table-box glass">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="font-size: 18px;">Daftar Produk</h3>
+                        <div style="position: relative; flex-grow: 1; max-width: 250px;">
+                            <span class="material-symbols-rounded" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--text-muted);">search</span>
+                            <input type="text" id="adminSearch" class="form-control" placeholder="Cari ID/Nama..." style="padding: 10px 10px 10px 38px; border-radius: 20px; font-size: 13px;" onkeyup="filterAdminTable()">
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>ID</th><th>Gambar</th><th>Detail</th><th>Harga</th><th>Aksi</th></tr></thead>
+                            <tbody id="adminTableBody">
+                                </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-            <div class="modal-body">
-                <h2 id="modalTitle">Nama Produk</h2>
-                <p id="modalPrice" class="modal-price">Rp 0</p>
-                <p id="modalDesc" style="font-size: 14px; color: #666;">NOTE : Harga bisa saja berubah!!.</p>
-                <a href="#" id="modalLink" target="_blank" class="btn-buy">Beli Sekarang</a>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="prodModal" onclick="if(event.target === this) closeModal()">
+        <div class="modal-box">
+            <button class="btn-close" onclick="closeModal()"><span class="material-symbols-rounded">close</span></button>
+            
+            <div class="modal-slider" id="sliderContainer">
+                <button class="slider-btn btn-prev" onclick="moveSlide(-1)"><span class="material-symbols-rounded">chevron_left</span></button>
+                <div class="slider-track" id="sliderTrack">
+                    </div>
+                <button class="slider-btn btn-next" onclick="moveSlide(1)"><span class="material-symbols-rounded">chevron_right</span></button>
+                <div class="slider-dots" id="sliderDots">
+                    </div>
+            </div>
+
+            <div class="modal-details">
+                <div class="md-cat" id="mCat">Kategori</div>
+                <h2 class="md-name" id="mName">Nama Produk</h2>
+                <div class="md-id" onclick="copyText(this.innerText.replace('ID: ', ''))" style="cursor:pointer;" title="Klik untuk copy ID">
+                    <span class="material-symbols-rounded" style="font-size: 14px;">content_copy</span> <span id="mId">ID: OX0000</span>
+                </div>
+                <div class="md-price" id="mPrice">Rp0</div>
+                <div class="md-desc" id="mDesc">Deskripsi</div>
+                <a href="#" target="_blank" class="btn-primary md-btn" id="mLink">Beli Sekarang</a>
             </div>
         </div>
     </div>
 
-<script type="module">
+    <div class="toast" id="toastBox">
+        <span class="material-symbols-rounded" id="toastIcon">info</span>
+        <span id="toastMsg">Message</span>
+    </div>
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
-import { 
-  getFirestore, 
-  collection, 
-  getDocs,
-  addDoc,
-  deleteDoc,
-  doc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-// 🔥 CONFIG FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyD6cbHoVcB46QM8G39uVpCSesyWUIpP75Y",
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6cbHoVcB46QM8G39uVpCSesyWUIpP75Y",
   authDomain: "oxpays-8e383.firebaseapp.com",
   projectId: "oxpays-8e383",
   storageBucket: "oxpays-8e383.firebasestorage.app",
@@ -396,204 +458,499 @@ const firebaseConfig = {
   appId: "1:26267041423:web:e45a99969fe761498e3afa"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-// 🔥 DATA GLOBAL
-let products = [];
-let currentImgIndex = 0;
-let activeImages = [];
-
-// --- NAVIGATION ---
-window.navigateTo = function(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    toggleSidebar(false);
-    window.scrollTo(0,0);
-}
-
-window.toggleSidebar = function(force) {
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const isActive = force !== undefined ? force : !sidebar.classList.contains('active');
-    
-    sidebar.classList.toggle('active', isActive);
-    overlay.style.display = isActive ? 'block' : 'none';
-}
-
-// --- SEARCH ---
-window.handleSearch = function() {
-    const query = document.getElementById('searchInput').value.trim();
-    const resultDiv = document.getElementById('searchResult');
-    const loading = document.getElementById('searchLoading');
-    const notFound = document.getElementById('notFound');
-
-    if (query === "") {
-        resultDiv.innerHTML = "";
-        notFound.style.display = "none";
-        return;
-    }
-
-    loading.style.display = "block";
-    notFound.style.display = "none";
-    resultDiv.innerHTML = "";
-
-    setTimeout(() => {
-        loading.style.display = "none";
-        const product = products.find(p => p.id === query);
-        
-        if (product) {
-            resultDiv.innerHTML = `
-                <button class="btn-detail" onclick="showProduct('${product.id}')">
-                    ${product.name}
-                </button>
-            `;
-        } else {
-            notFound.style.display = "block";
+        let db;
+        let isFirebaseActive = false;
+        try {
+            const app = initializeApp(firebaseConfig);
+            db = getFirestore(app);
+            if(firebaseConfig.apiKey !== "ISI_SENDIRI") isFirebaseActive = true;
+        } catch(e) {
+            console.warn("Firebase belum disetup.");
         }
-    }, 300);
-}
 
-// --- RENDER ---
-function renderCatalog() {
-    const grid = document.getElementById('productGrid');
-    grid.innerHTML = products.map(p => `
-        <div class="product-card">
-            <img src="${p.images[0]}" alt="${p.name}">
-            <h3>${p.name}</h3>
-            <p style="color:red">${p.price}</p>
-            <button class="btn-detail" onclick="showProduct('${p.id}')">Detail</button>
-        </div>
-    `).join('');
-}
+        // =========================================================
+        // GLOBAL STATE & SECURITY
+        // =========================================================
+        let products = [];
+        let validImagesArray = []; 
+        
+        const SECRET_CODE = "APPLE2026"; 
+        const MAX_LOGIN_ATTEMPTS = 5;
+        const COOLDOWN_TIME = 60000; 
+        
+        // Modern Fallback SVG Base64 (Reliable, no broken links)
+        const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='%23E5E5EA'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='600' font-size='14px' fill='%2386868B'%3EOxpays%3C/text%3E%3C/svg%3E";
 
-// --- MODAL ---
-window.showProduct = function(id) {
-    const product = products.find(p => p.id === id);
-    if (!product) return;
+        // =========================================================
+        // UTILITIES
+        // =========================================================
+        window.showToast = (msg, type = "info") => {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').innerText = msg;
+            document.getElementById('toastIcon').innerText = type === 'error' ? 'error' : 'check_circle';
+            document.getElementById('toastIcon').style.color = type === 'error' ? 'var(--ios-red)' : 'var(--ios-blue)';
+            box.classList.add('show');
+            setTimeout(() => box.classList.remove('show'), 3000);
+        };
 
-    activeImages = product.images;
-    currentImgIndex = 0;
+        window.toggleTheme = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('theme-icon').innerText = isDark ? 'light_mode' : 'dark_mode';
+        };
 
-    document.getElementById('modalTitle').innerText = product.name;
-    document.getElementById('modalPrice').innerText = product.price;
-    document.getElementById('modalLink').href = product.link;
-    document.getElementById('sliderImg').src = activeImages[0];
+        window.toggleSidebar = () => {
+            document.querySelector('.sidebar').classList.toggle('active');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        };
 
-    document.getElementById('productModal').classList.add('active');
-}
+        window.copyText = (text) => {
+            navigator.clipboard.writeText(text).then(() => showToast(`Disalin: ${text}`));
+        };
 
-window.closeModal = function() {
-    document.getElementById('productModal').classList.remove('active');
-}
+        let logoClicks = 0;
+        let clickTimer;
+        window.handleLogoClick = () => {
+            logoClicks++;
+            clearTimeout(clickTimer);
+            if(logoClicks >= 5) {
+                document.getElementById('nav-admin').style.display = 'block';
+                document.getElementById('nav-admin-mobile').style.display = 'block';
+                showToast("Admin access unlocked!");
+                logoClicks = 0;
+            }
+            clickTimer = setTimeout(() => logoClicks = 0, 1000);
+        };
 
-window.changeSlide = function(dir) {
-    currentImgIndex += dir;
-    if (currentImgIndex < 0) currentImgIndex = activeImages.length - 1;
-    if (currentImgIndex >= activeImages.length) currentImgIndex = 0;
+        window.navigate = (page) => {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.nav-link[onclick*="${page}"]`).forEach(el => el.classList.add('active'));
 
-    document.getElementById('sliderImg').src = activeImages[currentImgIndex];
-}
+            if (page === 'admin') {
+                if (sessionStorage.getItem('ox_admin') === 'true') {
+                    document.getElementById('admin-dashboard').classList.add('active');
+                } else {
+                    document.getElementById('admin-login').classList.add('active');
+                }
+            } else {
+                document.getElementById(page).classList.add('active');
+                if(page === 'products') renderProducts();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
 
-// --- LOAD FIREBASE ---
-async function loadProducts() {
-    const querySnapshot = await getDocs(collection(db, "produk"));
-    products = [];
+        // =========================================================
+        // RENDERING
+        // =========================================================
+        const createSkeleton = (count) => {
+            let html = '';
+            for(let i=0; i<count; i++) {
+                html += `
+                <div class="product-card glass" style="border:none;">
+                    <div class="card-img-box shimmer"></div>
+                    <div class="card-info" style="gap: 12px;">
+                        <div class="shimmer" style="height: 12px; width: 40%; border-radius: 4px;"></div>
+                        <div class="shimmer" style="height: 18px; width: 80%; border-radius: 4px;"></div>
+                        <div class="shimmer" style="height: 20px; width: 50%; border-radius: 4px; margin-top: auto;"></div>
+                    </div>
+                </div>`;
+            }
+            return html;
+        };
 
-    querySnapshot.forEach((docItem) => {
-        products.push({
-            docId: docItem.id,
-            ...docItem.data()
+        const createCardHTML = (p) => {
+            const imgUrl = (p.images && p.images.length > 0) ? p.images[0] : FALLBACK_IMG;
+            return `
+            <div class="product-card glass" onclick="openModal('${p.id}')">
+                <div class="card-badge">${p.category}</div>
+                <div class="card-img-box">
+                    <img src="${imgUrl}" class="card-img" loading="lazy" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                </div>
+                <div class="card-info">
+                    <span class="card-id">${p.id}</span>
+                    <h3 class="card-name">${p.name}</h3>
+                    <div class="card-price">${p.price}</div>
+                </div>
+            </div>
+            `;
+        };
+
+        const renderProducts = () => {
+            const hGrid = document.getElementById('home-grid');
+            const pGrid = document.getElementById('products-grid');
+            
+            if(products.length === 0) {
+                if(hGrid) hGrid.innerHTML = createSkeleton(4);
+                if(pGrid) pGrid.innerHTML = createSkeleton(8);
+                return;
+            }
+
+            if(hGrid) hGrid.innerHTML = products.slice(0, 4).map(createCardHTML).join('');
+            if(pGrid) pGrid.innerHTML = products.map(createCardHTML).join('');
+            renderAdminTable();
+        };
+
+        // =========================================================
+        // SEARCH SYSTEM
+        // =========================================================
+        let searchTimeout;
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+        const searchLoader = document.getElementById('searchLoader');
+
+        searchInput.addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (!query) {
+                searchDropdown.style.display = 'none';
+                searchLoader.style.display = 'none';
+                return;
+            }
+
+            searchLoader.style.display = 'block';
+
+            searchTimeout = setTimeout(() => {
+                const results = products.filter(p => p.id.toLowerCase().includes(query) || p.name.toLowerCase().includes(query));
+                searchLoader.style.display = 'none';
+                searchDropdown.style.display = 'flex';
+
+                if (results.length === 0) {
+                    searchDropdown.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted); font-size:14px;">Produk tidak ditemukan</div>`;
+                } else {
+                    searchDropdown.innerHTML = results.map(p => {
+                        const imgUrl = (p.images && p.images.length > 0) ? p.images[0] : FALLBACK_IMG;
+                        return `
+                        <div class="search-result-item" onclick="openModal('${p.id}'); document.getElementById('searchDropdown').style.display='none'; document.getElementById('searchInput').value='';">
+                            <img src="${imgUrl}" class="search-result-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                            <div class="search-result-info">
+                                <div style="font-size: 11px; font-family: monospace; color: var(--text-muted);">${p.id}</div>
+                                <div style="font-weight: 600; font-size: 14px; margin-bottom: 2px;" class="text-truncate">${p.name}</div>
+                                <div style="font-size: 13px; color: var(--ios-blue); font-weight: 600;">${p.price}</div>
+                            </div>
+                        </div>`
+                    }).join('');
+                }
+            }, 300);
         });
-    });
 
-    renderCatalog();
-    renderAdminList(); // 🔥 PENTING
-}
-
-// INIT
-loadProducts();
-
-window.loginAdmin = function() {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-
-    const adminEmail = "admin@gmail.com";
-    const adminPassword = "123";
-
-    if (email === adminEmail && password === adminPassword) {
-        document.getElementById('loginBox').style.display = "none";
-        document.getElementById('adminPanel').style.display = "block";
-    } else {
-        alert("Login salah!");
-    }
-}
-
-window.tambahProduk = async function () {
-    const id = document.getElementById('idProduk').value;
-    const name = document.getElementById('namaProduk').value;
-    const price = document.getElementById('hargaProduk').value;
-    const image = document.getElementById('gambarProduk').value;
-    const link = document.getElementById('linkProduk').value;
-
-    if (!id || !name || !price || !image || !link) {
-        alert("Isi semua data!");
-        return;
-    }
-
-    try {
-        await addDoc(collection(db, "produk"), {
-            id: id,
-            name: name,
-            price: price,
-            images: [image],
-            link: link
+        document.addEventListener('click', (e) => {
+            if(!e.target.closest('.search-wrapper')) searchDropdown.style.display = 'none';
         });
 
-        alert("Produk berhasil ditambahkan!");
+        // =========================================================
+        // MODAL & SLIDER
+        // =========================================================
+        let currentSlide = 0;
+        let slideImages = [];
 
-        loadProducts();
+        window.openModal = (id) => {
+            const p = products.find(x => x.id === id);
+            if(!p) return;
 
-        // reset input
-        document.getElementById('idProduk').value = "";
-        document.getElementById('namaProduk').value = "";
-        document.getElementById('hargaProduk').value = "";
-        document.getElementById('gambarProduk').value = "";
-        document.getElementById('linkProduk').value = "";
+            slideImages = (p.images && p.images.length > 0) ? p.images : [FALLBACK_IMG];
+            currentSlide = 0;
+            
+            document.getElementById('mCat').innerText = p.category;
+            document.getElementById('mId').innerText = `ID: ${p.id}`;
+            document.getElementById('mName').innerText = p.name;
+            document.getElementById('mPrice').innerText = p.price;
+            document.getElementById('mDesc').innerText = p.description;
+            document.getElementById('mLink').href = p.link;
 
-    } catch (err) {
-        console.log(err);
-        alert("Gagal tambah produk!");
-    }
-}
+            buildSlider();
+            document.getElementById('prodModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent background scroll
+        };
 
-function renderAdminList() {
-    const box = document.getElementById("adminListProduk");
+        window.closeModal = () => {
+            document.getElementById('prodModal').classList.remove('active');
+            document.body.style.overflow = '';
+        };
 
-    if (!box) return;
+        const buildSlider = () => {
+            const track = document.getElementById('sliderTrack');
+            const dots = document.getElementById('sliderDots');
+            
+            track.innerHTML = slideImages.map(img => `<div class="slider-slide"><img src="${img}" class="slider-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"></div>`).join('');
+            
+            if(slideImages.length > 1) {
+                dots.innerHTML = slideImages.map((_, i) => `<div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`).join('');
+                document.querySelectorAll('.slider-btn').forEach(btn => btn.style.display = 'flex');
+                dots.style.display = 'flex';
+            } else {
+                dots.style.display = 'none';
+                document.querySelectorAll('.slider-btn').forEach(btn => btn.style.display = 'none');
+            }
+            updateSliderPos();
+        };
 
-    box.innerHTML = products.map(p => `
-        <div style="background:white;padding:10px;margin-bottom:10px;border-radius:10px;">
-            <b>${p.name}</b><br>
-            ${p.price}<br><br>
+        window.moveSlide = (dir) => {
+            currentSlide += dir;
+            if (currentSlide < 0) currentSlide = slideImages.length - 1;
+            if (currentSlide >= slideImages.length) currentSlide = 0;
+            updateSliderPos();
+        };
 
-            <button onclick="hapusProduk('${p.docId}')" 
-                style="background:red;color:white;padding:5px 10px;border:none;border-radius:5px;">
-                Hapus
-            </button>
-        </div>
-    `).join("");
-}
+        window.goToSlide = (index) => {
+            currentSlide = index;
+            updateSliderPos();
+        };
 
-window.hapusProduk = async function(id) {
-    if (!confirm("Yakin mau hapus produk?")) return;
+        const updateSliderPos = () => {
+            const track = document.getElementById('sliderTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            const dotsArr = document.querySelectorAll('.dot');
+            if(dotsArr.length) {
+                dotsArr.forEach(d => d.classList.remove('active'));
+                dotsArr[currentSlide].classList.add('active');
+            }
+        };
 
-    await deleteDoc(doc(db, "produk", id));
+        // Swipe Support Fixed
+        let touchstartX = 0;
+        let touchendX = 0;
+        const sliderContainer = document.getElementById('sliderContainer');
+        
+        sliderContainer.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+        
+        sliderContainer.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, {passive: true});
 
-    alert("Produk dihapus!");
+        const handleSwipe = () => {
+            if(slideImages.length <= 1) return;
+            const swipeDistance = touchendX - touchstartX;
+            if (swipeDistance < -40) moveSlide(1); 
+            if (swipeDistance > 40) moveSlide(-1);
+        };
 
-    loadProducts();
-}
-</script>
+        // =========================================================
+        // ADMIN SYSTEM
+        // =========================================================
+        window.verifyAdmin = () => {
+            const code = document.getElementById('secretCode').value;
+            const msg = document.getElementById('loginMsg');
+            const btn = document.getElementById('btnLogin');
+            
+            const cooldownTime = localStorage.getItem('ox_cooldown');
+            if(cooldownTime && Date.now() < parseInt(cooldownTime)) {
+                msg.innerText = "Terlalu banyak percobaan. Silakan tunggu.";
+                return;
+            }
+
+            let attempts = parseInt(localStorage.getItem('ox_attempts') || '0');
+            btn.innerText = "Memeriksa...";
+            
+            setTimeout(() => {
+                if(code === SECRET_CODE) {
+                    sessionStorage.setItem('ox_admin', 'true');
+                    localStorage.setItem('ox_attempts', '0');
+                    document.getElementById('secretCode').value = '';
+                    showToast("Akses Diberikan!");
+                    navigate('admin');
+                } else {
+                    attempts++;
+                    localStorage.setItem('ox_attempts', attempts);
+                    if(attempts >= MAX_LOGIN_ATTEMPTS) {
+                        localStorage.setItem('ox_cooldown', Date.now() + COOLDOWN_TIME);
+                        msg.innerText = "Akses ditolak sementara.";
+                    } else {
+                        msg.innerText = `Kode salah. Sisa percobaan: ${MAX_LOGIN_ATTEMPTS - attempts}`;
+                    }
+                }
+                btn.innerText = "Verifikasi";
+            }, 800);
+        };
+
+        window.logoutAdmin = () => {
+            sessionStorage.removeItem('ox_admin');
+            showToast("Berhasil Logout");
+            navigate('home');
+        };
+
+        // ID Generator FIX logic
+        window.generateManualID = () => {
+            let newId = "";
+            let isUnique = false;
+            while(!isUnique) {
+                newId = "OX" + Math.floor(1000 + Math.random() * 9000);
+                isUnique = !products.some(p => p.id === newId);
+            }
+            document.getElementById('pId').value = newId;
+            return newId;
+        };
+
+        window.previewImageLinks = () => {
+            const text = document.getElementById('pImagesInput').value;
+            const container = document.getElementById('imgPreviewBox');
+            container.innerHTML = '';
+            validImagesArray = [];
+
+            const links = text.split('\n').map(l => l.trim()).filter(l => l !== '').slice(0, 5);
+            
+            links.forEach(link => {
+                if(link.startsWith('http')) {
+                    validImagesArray.push(link);
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `<img src="${link}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">`;
+                    container.appendChild(div);
+                }
+            });
+        };
+
+        window.handleProductSave = async (e) => {
+            e.preventDefault();
+            
+            if(!isFirebaseActive) return showToast("Firebase config kosong!", "error");
+            if(validImagesArray.length === 0) return showToast("Minimal masukkan 1 link gambar valid", "error");
+
+            const btn = document.getElementById('btnSave');
+            btn.innerText = "Menyimpan...";
+            btn.disabled = true;
+
+            const docId = document.getElementById('editDocId').value;
+            
+            // FIX BUG ID KOSONG
+            let pId = document.getElementById('pId').value;
+            if(!pId || pId.trim() === "") {
+                pId = generateManualID();
+            }
+
+            const data = {
+                id: pId,
+                name: document.getElementById('pName').value.trim(),
+                price: document.getElementById('pPrice').value.trim(),
+                category: document.getElementById('pCat').value.trim(),
+                description: document.getElementById('pDesc').value.trim(),
+                link: document.getElementById('pLink').value.trim(),
+                images: validImagesArray
+            };
+
+            try {
+                if(docId) {
+                    await updateDoc(doc(db, "products", docId), data);
+                    showToast("Produk diupdate!");
+                } else {
+                    await addDoc(collection(db, "products"), data);
+                    showToast("Produk ditambahkan!");
+                }
+                resetForm();
+            } catch (error) {
+                showToast("Gagal menyimpan data", "error");
+                console.error(error);
+            } finally {
+                btn.innerText = docId ? "Update Produk" : "Simpan Produk";
+                btn.disabled = false;
+            }
+        };
+
+        window.editProduct = (id) => {
+            const p = products.find(x => x.docId === id);
+            if(!p) return;
+
+            document.getElementById('formTitle').innerText = "Edit Produk";
+            document.getElementById('editDocId').value = p.docId;
+            document.getElementById('pId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pCat').value = p.category;
+            document.getElementById('pDesc').value = p.description;
+            document.getElementById('pLink').value = p.link;
+            document.getElementById('pImagesInput').value = p.images.join('\n');
+            
+            previewImageLinks();
+            
+            document.getElementById('btnSave').innerText = "Update Produk";
+            document.getElementById('btnCancelEdit').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.deleteProduct = async (id) => {
+            if(confirm("Hapus produk ini secara permanen?")) {
+                try {
+                    await deleteDoc(doc(db, "products", id));
+                    showToast("Produk dihapus");
+                } catch(e) {
+                    showToast("Gagal menghapus", "error");
+                }
+            }
+        };
+
+        window.resetForm = () => {
+            document.getElementById('productForm').reset();
+            document.getElementById('editDocId').value = '';
+            document.getElementById('imgPreviewBox').innerHTML = '';
+            validImagesArray = [];
+            generateManualID();
+            document.getElementById('formTitle').innerText = "Tambah Produk Baru";
+            document.getElementById('btnSave').innerText = "Simpan Produk";
+            document.getElementById('btnCancelEdit').style.display = 'none';
+        };
+
+        window.renderAdminTable = (data = products) => {
+            const tbody = document.getElementById('adminTableBody');
+            if(!tbody) return;
+
+            tbody.innerHTML = data.map(p => {
+                const imgUrl = (p.images && p.images.length > 0) ? p.images[0] : FALLBACK_IMG;
+                return `
+                <tr>
+                    <td>
+                        <span style="font-family: monospace; font-weight: 600;">${p.id}</span>
+                        <span class="material-symbols-rounded" style="font-size: 14px; cursor: pointer; color: var(--ios-blue); vertical-align: middle; margin-left: 5px;" onclick="copyText('${p.id}')" title="Copy">content_copy</span>
+                    </td>
+                    <td><img src="${imgUrl}" class="td-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';"></td>
+                    <td>
+                        <div class="td-name" style="font-weight: 600;">${p.name}</div>
+                        <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top:2px;">${p.category}</div>
+                    </td>
+                    <td style="font-weight: 600; color: var(--ios-blue);">${p.price}</td>
+                    <td>
+                        <button class="action-btn btn-edit" onclick="editProduct('${p.docId}')">Edit</button>
+                        <button class="action-btn btn-del" onclick="deleteProduct('${p.docId}')">Hapus</button>
+                    </td>
+                </tr>`
+            }).join('');
+        };
+
+        window.filterAdminTable = () => {
+            const q = document.getElementById('adminSearch').value.toLowerCase();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
+            renderAdminTable(filtered);
+        };
+
+        const initApp = () => {
+            renderProducts(); 
+            
+            if(!isFirebaseActive) {
+                products = [
+                    { id: "OX1111", name: "Premium Glass Case iOS (Contoh)", price: "Rp85.000", category: "Aksesoris", description: "Case transparan anti yellowing.", link: "#", images: ["https://images.unsplash.com/photo-1541560052-5e137f229371?w=500", "https://images.unsplash.com/photo-1586953208448-b95a79208f04?w=500"] },
+                    { id: "OX2222", name: "Minimalist Hoodie (Contoh)", price: "Rp250.000", category: "Fashion", description: "Bahan cotton fleece tebal.", link: "#", images: ["https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"] }
+                ];
+                setTimeout(() => renderProducts(), 800);
+                return;
+            }
+
+            onSnapshot(collection(db, "products"), (snapshot) => {
+                products = [];
+                snapshot.forEach(doc => {
+                    products.push({ docId: doc.id, ...doc.data() });
+                });
+                renderProducts();
+            });
+            
+            generateManualID();
+        };
+
+        initApp();
+
+    </script>
 </body>
 </html>
